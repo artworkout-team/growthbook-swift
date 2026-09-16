@@ -21,6 +21,23 @@
 
 
 
+## ArtWorkout fork — 1.0.94
+
+Based on upstream tag `1.0.94` (`d3eb393532cc996f8389aeba0282c9354b019e3c`).
+This fork preserves that version's remote-evaluation schema and includes the experiment phase
+in tracking deduplication. The same user and variation receive a new tracking callback when
+the phase changes; repeated evaluations within one phase still produce one callback.
+Missing and empty phases are treated as the same legacy phase.
+
+Use `https://github.com/artworkout-team/growthbook-swift` with the exact version `1.0.94` in Swift Package Manager.
+This fork's tag contains the patch and differs from upstream's `1.0.94` tag.
+The patched release is distributed as source through Swift Package Manager; upstream CocoaPods
+and XCFramework downloads do not contain this patch.
+
+The change applies to local experiment evaluation and remote force-rule `tracks`.
+It does not filter cached exposures or change server-side phase analysis.
+Run `swift test --filter PhaseTrackingTests` for the regression tests, or `swift test` for the full suite.
+
 ## Installation
 
 ##### CocoaPods 

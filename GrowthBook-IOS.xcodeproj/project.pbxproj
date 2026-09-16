@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C09400000000000000000001 /* PhaseTrackingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C09400000000000000000002 /* PhaseTrackingTests.swift */; };
 		231FB2292910F78D0035546E /* json.json in Resources */ = {isa = PBXBuildFile; fileRef = 84391F2628016C85003309DC /* json.json */; };
 		5D5EAD1D2EF1DEA70049F432 /* LruETagCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5EAD1C2EF1DEA70049F432 /* LruETagCache.swift */; };
 		5D5EAD1F2EF1DED60049F432 /* LruETagCacheTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5EAD1E2EF1DED60049F432 /* LruETagCacheTests.swift */; };
@@ -81,6 +82,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		C09400000000000000000002 /* PhaseTrackingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhaseTrackingTests.swift; sourceTree = "<group>"; };
 		5D5EAD1C2EF1DEA70049F432 /* LruETagCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LruETagCache.swift; sourceTree = "<group>"; };
 		5D5EAD1E2EF1DED60049F432 /* LruETagCacheTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LruETagCacheTests.swift; sourceTree = "<group>"; };
 		84095C772817EAB700ADDF19 /* JsonManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JsonManager.swift; sourceTree = "<group>"; };
@@ -279,6 +281,7 @@
 				84E82C3C2BD2AF8F003F000B /* StickyBucketingTests.swift */,
 				84391F0C27FD701D003309DC /* ConditionTests.swift */,
 				84391F0E27FD715B003309DC /* ExperimentRunTests.swift */,
+				C09400000000000000000002 /* PhaseTrackingTests.swift */,
 				84391F1027FD7388003309DC /* FeatureValueTests.swift */,
 				84391F1627FD78EC003309DC /* TestHelper.swift */,
 				84391F1827FD7C30003309DC /* UtilsTests.swift */,
@@ -452,6 +455,7 @@
 				5D5EAD1F2EF1DED60049F432 /* LruETagCacheTests.swift in Sources */,
 				849114C8280DA73000C0B9A5 /* ConditionTests.swift in Sources */,
 				849114C9280DA73000C0B9A5 /* ExperimentRunTests.swift in Sources */,
+				C09400000000000000000001 /* PhaseTrackingTests.swift in Sources */,
 				849114CA280DA73100C0B9A5 /* FeatureValueTests.swift in Sources */,
 				848B8044294B5CB900B22168 /* CryptoTests.swift in Sources */,
 				849114CB280DA73100C0B9A5 /* TestHelper.swift in Sources */,
