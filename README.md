@@ -21,7 +21,7 @@
 
 
 
-## ArtWorkout fork — 1.0.94
+## ArtWorkout fork — 1.0.94-1
 
 Based on upstream tag `1.0.94` (`d3eb393532cc996f8389aeba0282c9354b019e3c`).
 This fork preserves that version's remote-evaluation schema and includes the experiment phase
@@ -29,8 +29,10 @@ in tracking deduplication. The same user and variation receive a new tracking ca
 the phase changes; repeated evaluations within one phase still produce one callback.
 Missing and empty phases are treated as the same legacy phase.
 
-Use `https://github.com/artworkout-team/growthbook-swift` with the exact version `1.0.94` in Swift Package Manager.
-This fork's tag contains the patch and differs from upstream's `1.0.94` tag.
+Use `https://github.com/artworkout-team/growthbook-swift` with the exact version `1.0.94-1` in Swift Package Manager.
+The tag `1.0.94` is reserved for the unchanged upstream release. Fork patches use
+`1.0.94-1`, `1.0.94-2`, and so on. These suffixes are SemVer prerelease identifiers,
+so pin the fork version exactly instead of using an up-to-next-major requirement.
 The patched release is distributed as source through Swift Package Manager; upstream CocoaPods
 and XCFramework downloads do not contain this patch.
 
