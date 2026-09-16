@@ -136,10 +136,52 @@ public struct VariationMeta: Codable {
 public struct Track: Codable {
     public let experiment: Experiment?
     public let result: ExperimentResult?
-    
+
+    private enum CodingKeys: String, CodingKey {
+        case experiment, result
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let experiment = try container.decodeIfPresent(Experiment.self, forKey: .experiment)
+        let remoteResult = try container.decodeIfPresent(RemoteResult.self, forKey: .result)
+        switch remoteResult {
+        case let .feature(legacy):
+            self.experiment = experiment ?? legacy.experiment
+            result = legacy.experimentResult
+        case let .experiment(result):
+            self.experiment = experiment
+            self.result = result
+        case nil:
+            self.experiment = experiment
+            result = nil
+        }
+    }
+
     init(json: [String: JSON]) {
-        experiment = Experiment(json: json["experiment"]?.dictionaryValue ?? [:])
-        result = ExperimentResult(json: json["result"]?.dictionaryValue ?? [:])
+        // Share validation with network/cache decoding; never invent an assignment.
+        let encoded = try? JSONEncoder().encode(json)
+        let track = encoded.flatMap { try? JSONDecoder().decode(Track.self, from: $0) }
+        experiment = track?.experiment
+        result = track?.result
+    }
+
+    private enum RemoteResult: Decodable {
+        case feature(FeatureResult)
+        case experiment(ExperimentResult)
+
+        private enum CodingKeys: String, CodingKey {
+            case source
+        }
+
+        init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            if container.contains(.source) {
+                self = try .feature(FeatureResult(from: decoder))
+            } else {
+                self = try .experiment(ExperimentResult(from: decoder))
+            }
+        }
     }
 }
 

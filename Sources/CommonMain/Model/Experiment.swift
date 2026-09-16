@@ -248,6 +248,41 @@ import Foundation
     /// The version of the backend-computed weights that produced this assignment.
     public var banditVersion: Int?
 
+    private enum CodingKeys: String, CodingKey {
+        case inExperiment, variationId, value, hashAttribute, key, name, bucket
+        case passthrough, hashUsed, featureId, stickyBucketUsed, leafId, variationWeights, banditVersion
+        case valueHash = "hashValue"
+    }
+
+    private enum LegacyCodingKeys: String, CodingKey {
+        case valueHash
+    }
+
+    public required init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        inExperiment = try container.decode(Bool.self, forKey: .inExperiment)
+        variationId = try container.decode(Int.self, forKey: .variationId)
+        value = try container.decode(JSON.self, forKey: .value)
+        key = try container.decode(String.self, forKey: .key)
+        hashAttribute = try container.decodeIfPresent(String.self, forKey: .hashAttribute)
+        if container.contains(.valueHash) {
+            valueHash = try container.decodeIfPresent(String.self, forKey: .valueHash)
+        } else {
+            // Older SDK releases wrote the Swift property name into cached assignments.
+            let legacy = try decoder.container(keyedBy: LegacyCodingKeys.self)
+            valueHash = try legacy.decodeIfPresent(String.self, forKey: .valueHash)
+        }
+        name = try container.decodeIfPresent(String.self, forKey: .name)
+        bucket = try container.decodeIfPresent(Float.self, forKey: .bucket)
+        passthrough = try container.decodeIfPresent(Bool.self, forKey: .passthrough)
+        hashUsed = try container.decodeIfPresent(Bool.self, forKey: .hashUsed)
+        featureId = try container.decodeIfPresent(String.self, forKey: .featureId)
+        stickyBucketUsed = try container.decodeIfPresent(Bool.self, forKey: .stickyBucketUsed)
+        leafId = try container.decodeIfPresent(Int.self, forKey: .leafId)
+        variationWeights = try container.decodeIfPresent([Float].self, forKey: .variationWeights)
+        banditVersion = try container.decodeIfPresent(Int.self, forKey: .banditVersion)
+    }
+
     public init(inExperiment: Bool,
          variationId: Int,
          value: JSON,
@@ -279,7 +314,7 @@ import Foundation
         variationId = json["variationId"]?.intValue ?? 0
         value = json["value"] ?? JSON()
         hashAttribute = json["hashAttribute"]?.stringValue
-        valueHash = json["valueHash"]?.stringValue
+        valueHash = (json["hashValue"] ?? json["valueHash"])?.stringValue
         key = json["key"]?.stringValue ?? ""
         name = json["name"]?.stringValue
         bucket = json["bucket"]?.floatValue

@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C12300000000000000000003 /* ProxyCompatibilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C12300000000000000000004 /* ProxyCompatibilityTests.swift */; };
+		C12300000000000000000001 /* PhaseTrackingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C12300000000000000000002 /* PhaseTrackingTests.swift */; };
 		15147AEF2F7E746400FC9112 /* GrowthBookModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15147AEE2F7E746300FC9112 /* GrowthBookModel.swift */; };
 		231FB2292910F78D0035546E /* json.json in Resources */ = {isa = PBXBuildFile; fileRef = 84391F2628016C85003309DC /* json.json */; };
 		843317122910F78D0035546E /* local-cases.json in Resources */ = {isa = PBXBuildFile; fileRef = 8433171328016C85003309DC /* local-cases.json */; };
@@ -113,6 +115,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		C12300000000000000000004 /* ProxyCompatibilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProxyCompatibilityTests.swift; sourceTree = "<group>"; };
+		C12300000000000000000002 /* PhaseTrackingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhaseTrackingTests.swift; sourceTree = "<group>"; };
 		15147AEE2F7E746300FC9112 /* GrowthBookModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthBookModel.swift; sourceTree = "<group>"; };
 		5D5EAD1C2EF1DEA70049F432 /* LruETagCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LruETagCache.swift; sourceTree = "<group>"; };
 		5D5EAD1E2EF1DED60049F432 /* LruETagCacheTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LruETagCacheTests.swift; sourceTree = "<group>"; };
@@ -376,6 +380,8 @@
 				843315FB2FA22A1B00D1C388 /* StickyBucketServiceTests.swift */,
 				843315FC2FA22A1B00D1C388 /* UtilsExtendedTests.swift */,
 				5D5EAD1E2EF1DED60049F432 /* LruETagCacheTests.swift */,
+				C12300000000000000000004 /* ProxyCompatibilityTests.swift */,
+				C12300000000000000000002 /* PhaseTrackingTests.swift */,
 				84391F2528016C5C003309DC /* Source */,
 				84391F0827FD64EB003309DC /* FeaturesViewModelTests.swift */,
 				84E82C3C2BD2AF8F003F000B /* StickyBucketingTests.swift */,
@@ -555,6 +561,8 @@
 			files = (
 				849114C7280DA73000C0B9A5 /* FeaturesViewModelTests.swift in Sources */,
 				5D5EAD1F2EF1DED60049F432 /* LruETagCacheTests.swift in Sources */,
+				C12300000000000000000003 /* ProxyCompatibilityTests.swift in Sources */,
+				C12300000000000000000001 /* PhaseTrackingTests.swift in Sources */,
 				843316162FA3FAEF00D1C388 /* FeaturesViewModelExtendedTests.swift in Sources */,
 				843316062FA252B300D1C388 /* GrowthBookSDKTests.swift in Sources */,
 				849114C8280DA73000C0B9A5 /* ConditionTests.swift in Sources */,

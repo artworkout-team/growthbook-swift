@@ -21,6 +21,35 @@
 
 
 
+## ArtWorkout fork — 1.2.3-1
+
+Based on upstream tag `1.2.3` (`e22919de21eff95ebc6d932157ff6f34a7d564d0`).
+
+- Accepts both proxy formats for `tracks[].result`: the legacy `FeatureResult` wrapper
+  and the current `ExperimentResult`. Both normalize to the upstream `Track` API.
+- Reads wire `hashValue` and the older SDK cache spelling `valueHash`, so assignment
+  deduplication distinguishes users. New cache writes use `hashValue`.
+- Includes the experiment phase in tracking deduplication. A phase change emits a new
+  callback even when the variation is unchanged; repeated evaluations in the same phase
+  remain deduplicated. Missing and empty phases count as the same legacy phase.
+
+Plain responses, encrypted features, cached features, and dictionary initialization use
+compatible decoding. Malformed assignments are rejected rather than defaulted to a
+variation. The fork does not change proxy routing, TTL defaults, cached-exposure policy,
+or server-side phase analysis. Server-side fixes for omitted values or prerequisite
+tracks still require a proxy that sends those values and tracks.
+
+Use `https://github.com/artworkout-team/growthbook-swift` with the exact version
+`1.2.3-1` in Swift Package Manager. The tag `1.2.3` identifies unchanged upstream;
+`1.2.3-1`, `1.2.3-2`, and later suffixes identify our patches. These are SemVer prerelease
+identifiers, so use an exact version requirement. Older `1.0.94-1` remains available.
+
+This release distributes source through Swift Package Manager. Upstream CocoaPods and
+XCFramework downloads do not include these patches.
+
+Run `swift test` for all tests, or
+`swift test --filter 'ProxyCompatibilityTests|PhaseTrackingTests'` for the regressions.
+
 ## Installation
 
 ##### CocoaPods 
