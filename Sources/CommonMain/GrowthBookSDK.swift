@@ -22,6 +22,7 @@ protocol GrowthBookProtocol: AnyObject {
     private var networkDispatcher: NetworkProtocol = CoreNetworkClient()
     private var cachingManager: CachingLayer
     private var ttlSeconds: Int
+    private var cachedFeatures: Features?
 
     @nonobjc public init(
         growthBookBuilderModel: GrowthBookModel,
@@ -271,6 +272,13 @@ protocol GrowthBookProtocol: AnyObject {
         return self
     }
 
+    /// Features another client with the same client key already read from the cache. The new client starts with them
+    /// instead of decoding the cache again, and still fetches.
+    @objc public func setCachedFeatures(_ features: [String: Feature]) -> GrowthBookBuilder {
+        cachedFeatures = features
+        return self
+    }
+
     @objc public func initializer() -> GrowthBookSDK {
         let globalConfig = GlobalConfig(
             apiHost: growthBookBuilderModel.apiHost,
@@ -382,7 +390,7 @@ protocol GrowthBookProtocol: AnyObject {
         // so GrowthBookSDK.init() skips the automatic refreshCache() call.
         // nil means "no payload provided (or invalid/empty) — fall back to cache/network."
         let preloadedFeatures: Features? = hasPreloadedPayload ? initialFeatures : nil
-        return GrowthBookSDK(contextManager: contextManager, refreshHandler: refreshHandler, logLevel: growthBookBuilderModel.logLevel, networkDispatcher: networkDispatcher, features: preloadedFeatures, cachingManager: cachingManager, ttlSeconds: ttlSeconds)
+        return GrowthBookSDK(contextManager: contextManager, refreshHandler: refreshHandler, logLevel: growthBookBuilderModel.logLevel, networkDispatcher: networkDispatcher, features: preloadedFeatures, cachedFeatures: cachedFeatures, cachingManager: cachingManager, ttlSeconds: ttlSeconds)
     }
 
     /// Extracts the `contextualBandits` section from a preloaded (offline-mode) payload, decrypting
@@ -449,6 +457,7 @@ protocol GrowthBookProtocol: AnyObject {
          logLevel: Level = .info,
          networkDispatcher: NetworkProtocol = CoreNetworkClient(),
          features: Features? = nil,
+         cachedFeatures: Features? = nil,
          savedGroups: JSON? = nil,
          cachingManager: CachingLayer,
          ttlSeconds: Int) {
@@ -469,7 +478,7 @@ protocol GrowthBookProtocol: AnyObject {
             banditsEstablished = true
         }
 
-        self.featureVM = FeaturesViewModel(delegate: self, dataSource: FeaturesDataSource(dispatcher: networkDispatcher), cachingManager: cachingManager, ttlSeconds: ttlSeconds, preloadedFeatures: features)
+        self.featureVM = FeaturesViewModel(delegate: self, dataSource: FeaturesDataSource(dispatcher: networkDispatcher), cachingManager: cachingManager, ttlSeconds: ttlSeconds, preloadedFeatures: features ?? cachedFeatures)
 
         let evalData = contextManager.getEvaluationData()
         let globalConfig = contextManager.getGlobalConfig()
@@ -484,6 +493,9 @@ protocol GrowthBookProtocol: AnyObject {
                 sessionEstablished = true
             }
         } else {
+            if let cachedFeatures {
+                featuresFetchedSuccessfully(features: cachedFeatures, isRemote: false)
+            }
             featureVM.encryptionKey = globalConfig.encryptionKey ?? ""
             refreshCache()
         }

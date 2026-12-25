@@ -120,6 +120,8 @@ class Crypto: CryptoProtocol {
     /// - Returns: The features.
     
     func getFeaturesFromEncryptedFeatures(encryptedString: String, encryptionKey: String) -> [String : Feature]? {
+        // The cache holds plain JSON, and every refresh passes it here: splitting megabytes only to fail takes long.
+        guard !encryptedString.hasPrefix("{") else { return nil }
         let decoder = JSONDecoder()
         let arrayEncryptedString = encryptedString.components(separatedBy: ".")
         guard let iv = arrayEncryptedString.first,
