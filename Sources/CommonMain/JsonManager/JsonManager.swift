@@ -1262,70 +1262,51 @@ public enum writingOptionsKeys {
 
 // MARK: - JSON: Codable
 extension JSON: Codable {
-    private static var codableTypes: [Codable.Type] {
-        return [
-            Bool.self,
-            Int.self,
-            Int8.self,
-            Int16.self,
-            Int32.self,
-            Int64.self,
-            UInt.self,
-            UInt8.self,
-            UInt16.self,
-            UInt32.self,
-            UInt64.self,
-            Double.self,
-            String.self,
-            [JSON].self,
-            [String: JSON].self
-        ]
-    }
+    /// Every failed `decode` throws and builds a `DecodingError`, so the most frequent types go first.
+    /// Strings, objects, arrays, booleans and numbers never match the same JSON value, unless the decoder turns
+    /// strings into numbers with `nonConformingFloatDecodingStrategy`; the SDK does not. Among numbers the order
+    /// decides the result: `1.0` is an integer, `UInt64` takes what is above `Int64.max`, the rest is a `Double`.
+    /// A value nothing can decode is null.
     public init(from decoder: Decoder) throws {
-        var object: Any?
-
-        if let container = try? decoder.singleValueContainer(), !container.decodeNil() {
-            for type in JSON.codableTypes {
-                if object != nil {
-                    break
-                }
-                // try to decode value
-                switch type {
-                case let boolType as Bool.Type:
-                    object = try? container.decode(boolType)
-                case let intType as Int.Type:
-                    object = try? container.decode(intType)
-                case let int8Type as Int8.Type:
-                    object = try? container.decode(int8Type)
-                case let int32Type as Int32.Type:
-                    object = try? container.decode(int32Type)
-                case let int64Type as Int64.Type:
-                    object = try? container.decode(int64Type)
-                case let uintType as UInt.Type:
-                    object = try? container.decode(uintType)
-                case let uint8Type as UInt8.Type:
-                    object = try? container.decode(uint8Type)
-                case let uint16Type as UInt16.Type:
-                    object = try? container.decode(uint16Type)
-                case let uint32Type as UInt32.Type:
-                    object = try? container.decode(uint32Type)
-                case let uint64Type as UInt64.Type:
-                    object = try? container.decode(uint64Type)
-                case let doubleType as Double.Type:
-                    object = try? container.decode(doubleType)
-                case let stringType as String.Type:
-                    object = try? container.decode(stringType)
-                case let jsonValueArrayType as [JSON].Type:
-                    object = try? container.decode(jsonValueArrayType)
-                case let jsonValueDictType as [String: JSON].Type:
-                    object = try? container.decode(jsonValueDictType)
-                default:
-                    break
-                }
-            }
+        guard let container = try? decoder.singleValueContainer(), !container.decodeNil() else {
+            self.init(NSNull())
+            return
         }
-        self.init(object ?? NSNull())
+        if let string = try? container.decode(String.self) {
+            self.init(decodedString: string)
+        } else if let dictionary = try? container.decode([String: JSON].self) {
+            self.init(decodedDictionary: dictionary)
+        } else if let array = try? container.decode([JSON].self) {
+            self.init(decodedArray: array)
+        } else if let bool = try? container.decode(Bool.self) {
+            self.init(bool)
+        } else if let int = try? container.decode(Int64.self) {
+            self.init(NSNumber(value: int))
+        } else if let uint = try? container.decode(UInt64.self) {
+            self.init(NSNumber(value: uint))
+        } else if let double = try? container.decode(Double.self) {
+            self.init(double)
+        } else {
+            self.init(NSNull())
+        }
     }
+
+    private init(decodedString string: String) {
+        type = .string
+        rawString = string
+    }
+
+    // Decoded children already hold plain objects. `init(_:)` would unwrap the whole subtree again at every level.
+    private init(decodedDictionary dictionary: [String: JSON]) {
+        type = .dictionary
+        rawDictionary = dictionary.mapValues(\.object)
+    }
+
+    private init(decodedArray array: [JSON]) {
+        type = .array
+        rawArray = array.map(\.object)
+    }
+
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         if object is NSNull {
